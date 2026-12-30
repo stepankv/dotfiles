@@ -30,10 +30,22 @@ For other languages, follow their documentation conventions; do not import anoth
 - Verify documented behavior against the declared contract, implementation,
   and relevant tests. Report inconsistencies instead of silently treating
   implementation details as contractual guarantees.
-- Distinguish contractual guarantees from incidental implementation behavior, including thread safety.
-- Describe significant error conditions that actually occur; do not invent error handling.
+- Do not infer guarantees such as thread safety solely from behavior shared by all current implementations.
+- Document significant failure conditions on the declaration whose contract includes them.
+  Report unexpected failures separately.
 - When code changes, update affected documentation and remove stale comments. Preserve correct documentation
   for changes that affect only implementation.
+
+## Abstraction boundaries
+
+For interfaces, abstract classes, and traits, document the shared contract, caller obligations,
+and requirements for conforming implementations. State what may vary when callers need to know.
+
+- In the shared contract, omit concrete implementations, consumers, internal collaborators,
+  and infrastructure details unless the contract explicitly depends on them.
+- Refer to other abstractions only when needed to understand, use, or migrate from the API.
+- Keep implementation-specific guarantees on the implementation that provides them.
+  Explain internal design decisions in implementation comments.
 
 ## API documentation
 
@@ -49,15 +61,18 @@ Add details only where they affect correct usage:
 - For async or lazy APIs: execution timing, blocking, cancellation and its consequences, retries,
   completion guarantees, and required executors or runtimes.
 
-Describe observable behavior rather than internal call sequences, helper locations, or implementation history.
+Describe observable behavior the documented API guarantees or explicitly allows to vary.
+Omit internal call sequences, helper locations, and implementation history.
 Do not add empty sections or boilerplate statements about every possible characteristic.
 
 Use the language's deprecation mechanism, identify replacements and migration constraints when known,
 and preserve existing markers unless the contract changes. Record introduction versions only when the project
 tracks them; do not invent deprecation versions or promise removal dates without a confirmed decision.
 
-Link related declarations using the language's documentation syntax. Add minimal examples only when usage
-is non-obvious, using real APIs; prefer compilable or executable examples when tooling supports validation.
+Apply the same abstraction boundaries to links and examples. Use the language's link syntax.
+Deprecation notices may link directly to the recommended replacement.
+Add minimal examples only when usage is non-obvious. Use real APIs and prefer compilable or
+executable examples when tooling supports validation.
 
 ## Implementation comments
 
@@ -68,5 +83,7 @@ Add `TODO` comments only when necessary.
 
 ## Review and validation
 
+Check that the abstraction's documentation would remain accurate if a conforming implementation
+were replaced or a new one added.
 Check affected contracts, links, and examples using configured documentation tooling where available.
 During review, prioritize accuracy and usefulness over documentation volume.
