@@ -31,6 +31,9 @@ read-only inspection before builds or activation.
   any single environment variable. Avoid entering nested shells needlessly.
 - Never assume GNU userland on macOS or FHS paths on NixOS; resolve executables
   through `command -v` and inspect their actual behavior.
+- Always single-quote flake references containing `#`, for example
+  `nix eval --json '.#nixosConfigurations'` and `nix build '.#package'`,
+  so Codex can match command prefixes against execpolicy rules.
 
 ## Resolve executables and packages
 
