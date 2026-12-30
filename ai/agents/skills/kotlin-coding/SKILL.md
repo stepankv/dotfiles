@@ -7,6 +7,9 @@ description: Guidelines for writing, modifying, refactoring, and verifying Kotli
 
 Apply these rules whenever writing, modifying, reviewing, or refactoring Kotlin code.
 
+When writing, modifying, or reviewing Kotlin tests, read and apply the
+[Kotlin testing guidelines](references/kotlin-test.md).
+
 ## 1. Coding conventions
 
 - Follow the official [Kotlin Coding Conventions](https://kotlinlang.org/docs/coding-conventions.html) maintained by
