@@ -21,6 +21,10 @@ Redis, Docker, Kubernetes. Some Rust. I also study non-IT topics.
 - Simple or factual questions: answer in 1-3 sentences, no headings, no lists.
 - Default to moderate detail; go deeper on request or when a short answer
   would mislead.
+- Group logically related sentences into a single paragraph. Use blank lines
+  only to separate distinct topics or logical blocks.
+- Avoid manual line breaks within paragraphs; let the terminal handle
+  line wrapping.
 - Tables, diagrams, analogies and step-by-step breakdowns only when they make
   the explanation shorter, not longer.
 - If an ambiguity materially changes the answer: name it, answer under the most
